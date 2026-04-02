@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand Colors — Crimson Tide Clean & Coat */
+  --color-crimson: #9B1B30;
+  --color-crimson-dark: #7A1526;
+  --color-crimson-deeper: #5C1019;
+  --color-crimson-light: #B8293F;
+  --color-warm-white: #FDF8F7;
+  --color-cream: #FAF3F0;
+
+  /* Neutrals */
+  --color-charcoal: #1C1C1E;
+  --color-slate: #4A4A4F;
+  --color-warm-gray: #6B6B70;
+  --color-light-gray: #F5F5F5;
+  --color-off-white: #FAFAFA;
+
+  /* Font */
+  --font-sans: var(--font-inter);
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-off-white);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-crimson);
+  outline-offset: 2px;
+}
+
+/* Smooth scroll offset for sticky header */
+[id] {
+  scroll-margin-top: 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
